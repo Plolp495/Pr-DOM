@@ -1,52 +1,66 @@
 // 3.1
-const tbody = document.querySelector('table tbody');
-const lastRow = tbody.lastElementChild;
-tbody.prepend(lastRow);
+{
+//1)
+    const tbody = document.querySelector('table tbody');
+    const lastRow = tbody.lastElementChild;
+    tbody.prepend(lastRow);
 
-const tBody = document.querySelector('table tbody tr');
-const rows = [...tBody.querySelectorAll('tr')];
-rows.sort((rowA, rowB) => {
-    const textA = rowA.querySelector('td.title').textContent;
-    const textB = rowB.querySelector('td.title').textContent;
-    return textA.localeCompare(textB, "ru");
-})
-tBody.append(...rows);
+//2)
+    const rows = [...tbody.querySelectorAll('tr')];
+    rows.sort((rowA, rowB) => {
+        const textA = rowA.querySelector('td.title').textContent;
+        const textB = rowB.querySelector('td.title').textContent;
+        return textA.localeCompare(textB, "ru");
+    })
+    tbody.append(...rows);
 
-const template = document.querySelector('template');
-const temClone = template.content.cloneNode(true);
+//3)
+    const template = document.querySelector('template');
+    const temClone = template.content.cloneNode(true);
 
-temClone.querySelector('.class-1').textContent = '1';
-temClone.querySelector('.class-2').textContent = '2';
+    temClone.querySelector('.class-1').textContent = '1';
+    temClone.querySelector('.class-2').textContent = '2';
 
-document.querySelector('table tbody').append(temClone);
+    document.querySelector('table tbody').append(temClone);
+}
+
 
 // 3.2
-const button = document.querySelector('button');
-const section = document.querySelector('#login');
+{
+//1)
+    const button = document.querySelector('button');
+    const section = document.querySelector('#login');
 
-button.addEventListener('click', () => {
-    section.classList.toggle('hidden')
-});
+    button.addEventListener('click', () => {
+        const isHidden = section.classList.toggle('hidden');
+        button.textContent = isHidden ? 'Войти' : 'Закрыть';
+    });
 
-document.addEventListener('keydown', () => {
-    section.classList.add('hidden')
-});
+//2)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            section.classList.add('hidden')
+        }
+    });
 
-const h1 = document.querySelector('h1');
-function firstClick() { console.log('первый клик.') };
-function secondClick() { console.log('второй клик.') };
+//3)
+    const h1 = document.querySelector('h1');
+    function firstClick() { console.log('первый клик.') };
+    function secondClick() { console.log('второй клик.') };
 
-h1.addEventListener('click', firstClick );
-h1.addEventListener('click', () => {
-    secondClick();
-    h1.removeEventListener('click', firstClick);
-});
+    h1.addEventListener('click', firstClick );
+    h1.addEventListener('click', () => {
+        secondClick();
+        h1.removeEventListener('click', firstClick);
+    });
 
-document.addEventListener('click', (event) => {
-    console.log(
-        event.type,
-        event.target.tagName,
-        event.clientX,
-        event.clientY
-    );
-});
+//4)
+    document.addEventListener('click', (event) => {
+        console.log(
+            event.type,
+            event.target.tagName,
+            event.clientX,
+            event.clientY
+        )
+    });
+}
