@@ -16,12 +16,15 @@
 
 //3)
     const template = document.querySelector('template');
-    const temClone = template.content.cloneNode(true);
+    const myList = document.querySelector('#my-list');
 
-    temClone.querySelector('.class-1').textContent = '1';
-    temClone.querySelector('.class-2').textContent = '2';
+    const firstClone = template.content.cloneNode(true);
+    firstClone.querySelector('li').textContent = '1';
+    myList.append(firstClone);
 
-    document.querySelector('table tbody').append(temClone);
+    const secondClone = template.content.cloneNode(true);
+    secondClone.querySelector('li').textContent = '2';
+    myList.append(secondClone);
 }
 
 
@@ -45,8 +48,8 @@
 
 //3)
     const h1 = document.querySelector('h1');
-    function firstClick() { console.log('первый клик.') };
-    function secondClick() { console.log('второй клик.') };
+    function firstClick() { console.log('первый клик') };
+    function secondClick() { console.log('второй клик') };
 
     h1.addEventListener('click', firstClick );
     h1.addEventListener('click', () => {

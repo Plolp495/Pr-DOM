@@ -185,12 +185,12 @@ renderCatalog([{ title: "<i>Тест</i>", author: "Автор", year: 2026, gen
 function renderMyBooks(userId) {
     const myBooks = document.querySelector('#my-list');
     myBooks.innerHTML = '';
-    const activeLoans = loans.filter(loan => loan.userId === userId && !loan.returned);
+    const activeLoans = loans.filter(loan => loan.userId === userId && loan.returnedAt === null);
 
     activeLoans.forEach(loan => {
         const book = books.find(b => b.id === loan.bookId);
         const row = document.createElement('li');
-        row.textContent = `${book.title} — взята ${loan.date}`;
+        row.textContent = `${book.title} — взята ${loan.takenAt}`;
         myBooks.append(row);
     });
 }

@@ -18,7 +18,6 @@
             location.hash = '#catalog'
         }, 3000)
     }, 3000)
-
 }
 
 
@@ -35,18 +34,17 @@
     const main = document.querySelector('main')
 
     function childInfo(el) {
-        console.log(el.id, ':', 'childNodes:', el.childNodes.length, 'children:', el.children.length)
+        console.log(el.id || el.tagName, ':', 'childNodes:', el.childNodes.length, 'children:', el.children.length)
     }
 
     childInfo(myList)
     childInfo(my)
     childInfo(main)
-    // childNodes возвращает все дочерние узлы, а children - возвращает только дочерние HTML-элементы (теги).
+    // childNodes возвращает все дочерние узлы, а children - возвращает только дочерние HTML-элементы.
 
 //3)
     console.log(document.querySelector('#my-list').firstChild.nodeType)
     console.log(document.querySelector('#my-list').lastChild.nodeType)
-
 }
 
 
@@ -60,7 +58,9 @@
 
     const cells = theadRows.cells;
     const cellArray = [...cells];
+
     const headers = cellArray.map(cell => cell.textContent)
+
 //1)
     console.log('Названия колонок:', headers)
 
@@ -86,8 +86,8 @@
     console.log(currentRow.dataset.id);
     currentRow = currentRow.nextElementSibling;
     }
-    
 }
+
 
 // 1.4
 {
@@ -103,40 +103,39 @@
     console.log('3. Названия выданных книг:', issuedTitles);
 
     const sciFiBooks = document.querySelectorAll('#books tbody tr[data-genre="Фантастика"]');
-    console.log('4. Книги жанра «Фантастика»:', sciFiBooks);
+    console.log('4. Все книги жанра «Фантастика»:', sciFiBooks);
 
     const bulgakovBooks = rows.filter(row => row.cells[1].textContent.toLowerCase().includes('булгаков'));
     console.log('5. Книги Булгакова:', bulgakovBooks);
 
     const lastRow = document.querySelector('#books tbody tr:last-child');
-    console.log('6. Последняя строка таблицы:', lastRow);
+    console.log('6. Последняя строка таблицы одним селектором:', lastRow);
 
     const evenRows = document.querySelectorAll('#books tbody tr:nth-child(even)');
     console.log('7. Чётные строки tbody:', evenRows);
 
     const sortableHeaders = document.querySelectorAll('#books th[data-sort]');
-    console.log('8. Заголовки с сортировкой:', sortableHeaders);
+    console.log('8. Заголовки th, по которым можно сортировать:', sortableHeaders);
 
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    console.log('9. Якорные ссылки:', anchorLinks);
+    console.log('9. Ссылки, ведущие на якорь:', anchorLinks);
 
     const requiredFields = document.querySelectorAll('#add-form [required]');
-    console.log('10. Обязательные поля формы:', requiredFields);
-
+    console.log('10. Обязательные поля формы добавления:', requiredFields);
 }
+
 
 // 1.5
 {
 //1)
     const tbody = document.querySelector('#books tbody');
     tbody.innerHTML = '';
-    console.log('Проверка (способ 1):', document.getElementsByClassName('book').length === 0);
+    console.log(document.getElementsByClassName('book').length === 0);
     
 //2)
-    const books = document.getElementsByClassName('book');
-    while (books.length > 0) {
-        books[0].remove();
-    }
-    console.log('Проверка (способ 2):', document.getElementsByClassName('book').length === 0);
-
+    // const books = document.getElementsByClassName('book');
+    // while (books.length > 0) {
+    //     books[0].remove();
+    // }
+    // console.log(document.getElementsByClassName('book').length === 0);
 }
